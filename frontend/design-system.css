@@ -1,0 +1,30 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-style: normal; font-weight: 800; font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-style: normal; font-weight: 100 800; font-display: swap;
+}
+/* Mi entreno · sistema visual de Rutina */
+:root {
+  --ink-black: #050507;
+  --ink-raised: #111115;
+  --ink-white: #ffffff;
+  --ink-meta: #71717a;
+  --ink-violet: #a855f7;
+  --ink-rule: rgba(255,255,255,.06);
+  --face-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --face-mono: "JetBrains Mono", Consolas, monospace;
+  --face-body: system-ui, "Segoe UI", sans-serif;
+  --routine-gutter: 20px;
+  --touch-target: 44px;
+}
+
