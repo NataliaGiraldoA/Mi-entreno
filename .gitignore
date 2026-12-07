@@ -1,2 +1,12 @@
 /Abrir Mi entreno local.cmd
 /Abrir Mi entreno.cmd
+# Vercel
+/public/
+/vercel-app/frontend/app.js
+/vercel-app/frontend/style.css
+/.vercel/
+.env*
+!.env.example
+*-export.sql
+respaldo*/
+node_modules/

@@ -1,0 +1,6 @@
+.env*
+*.sqlite*
+*.db*
+*-export.sql
+respaldo*/
+/data/
