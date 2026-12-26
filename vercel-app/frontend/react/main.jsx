@@ -7,7 +7,7 @@ import { Statistics } from "./stats.jsx";
 import { BodyProgress, MeasurementSheet, useBodyMeasurements } from "./body-progress.jsx";
 import { ReminderBanner, ReminderSettings, useBodyReminders } from "./body-reminders.jsx";
 import { exerciseNames as names, setVolume } from "./stats-data.js";
-import { entryCatalog, makeLayout, slotOrder, workoutFor, workoutSummary } from "../training-flex.js";
+import { entryCatalog, makeLayout, repTarget, slotOrder, workoutFor, workoutSummary } from "../training-flex.js";
 import { ExtraExercise, FinishSheet, RoutineEditor } from "./routine-flex.jsx";
 import { AccountGate } from "./account.jsx";
 
@@ -116,7 +116,7 @@ function ExerciseCard({ item, sets, last, open, toggle, next, onSave, onUndo, on
   const count = slots.filter(slot => sets[slot]?.done).length;
   return <section className="exercise">
     <button className="exercise-toggle" aria-expanded={open} onClick={toggle} type="button">
-      <span className="exercise-copy"><strong>{item.name}</strong><small>{slots.length} × {item.reps ?? 10}{item.side ? ` · ${item.side}` : ""}</small></span>
+      <span className="exercise-copy"><strong>{item.name}</strong><small>{slots.length} × {repTarget(item)}{item.side ? ` · ${item.side}` : ""}</small></span>
       <span className={`count ${count === slots.length ? "all-done" : ""}`} aria-label={`${count} de ${slots.length} series`}>{count}<span> / </span>{slots.length}</span>
       <i className={`chevron ${open ? "open" : ""}`} aria-hidden="true"></i>
     </button>

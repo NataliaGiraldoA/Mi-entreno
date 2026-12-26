@@ -1,4 +1,5 @@
 import React, { useId, useState } from "react";
+import { repTarget } from "../training-flex.js";
 
 const numeric = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
 
@@ -42,7 +43,7 @@ export function RoutineEditor({ dialog, title, exercises, onSave }) {
       <header><h2 id={heading}>Editar rutina</h2><button type="button" disabled={busy} onClick={() => dialog.current.close()}>Cerrar</button></header>
       <p className="flex-meta">{title} · Plantilla semanal</p>
       <ol className="routine-order">{draft.map((item, index) => <li key={item.id}>
-        <div><strong>{item.name}</strong><span>{item.sets} × {item.reps ?? 10}</span></div>
+        <div><strong>{item.name}</strong><span>{item.sets} × {repTarget(item)}</span></div>
         <div className="routine-order-actions">
           <button type="button" disabled={busy || index === 0} aria-label={"Subir " + item.name} onClick={() => move(index, -1)}>↑</button>
           <button type="button" disabled={busy || index === draft.length - 1} aria-label={"Bajar " + item.name} onClick={() => move(index, 1)}>↓</button>

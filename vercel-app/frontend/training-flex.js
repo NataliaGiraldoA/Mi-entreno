@@ -1,10 +1,14 @@
-import { week } from "./routine.js";
+import { legacyWeek, week } from "./routine.js";
 
 export const slotOrder = item => item.slots ?? Array.from({ length: item.sets }, (_, i) => i);
+export const repTarget = ({ reps = 10, repsMax }) => repsMax > reps ? `${reps}–${repsMax}` : String(reps);
 export const dayIndex = day => (new Date(day + "T12:00:00Z").getUTCDay() + 6) % 7;
 export const workoutFor = (date, session, templates = {}) => {
   const index = dayIndex(date);
   const base = week[index];
+  // Older logs can lack a saved layout. Use the original exercises for those records.
+  const legacy = !session?.layout && (Object.keys(session?.lifts ?? {}).length || session?.cardio?.done);
+  if (legacy) return legacyWeek[index];
   return { ...base, exercises: session?.layout?.exercises ?? templates[index] ?? base.exercises };
 };
 
@@ -15,7 +19,7 @@ export function makeLayout(exercises) {
 }
 
 export function entryCatalog(sessions, templates = {}) {
-  const catalog = Object.fromEntries(week.flatMap(day => day.exercises.map(item => [item.id, item.name])));
+  const catalog = Object.fromEntries([...legacyWeek, ...week].flatMap(day => day.exercises.map(item => [item.id, item.name])));
   for (const items of Object.values(templates)) for (const item of items) catalog[item.id] = item.name;
   for (const session of Object.values(sessions)) {
     for (const item of session.layout?.exercises || []) catalog[item.id] = item.name;

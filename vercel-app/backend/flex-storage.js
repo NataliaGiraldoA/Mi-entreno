@@ -40,6 +40,10 @@ export function normalizedExercises(items, layout = false) {
         !Number.isInteger(item.reps ?? 10) || (item.reps ?? 10) < 1 || (item.reps ?? 10) > 999) return null;
     const exercise = { id: item.id, name: item.name.trim(), sets: item.sets, reps: item.reps ?? 10,
       side: typeof item.side === "string" ? item.side.slice(0, 40) : "" };
+    if (item.repsMax != null) {
+      if (!Number.isInteger(item.repsMax) || item.repsMax < exercise.reps || item.repsMax > 999) return null;
+      exercise.repsMax = item.repsMax;
+    }
     if (layout) {
       if (!Array.isArray(item.slots) || item.slots.length > 50 || new Set(item.slots).size !== item.slots.length ||
           !Number.isInteger(item.nextSlot) || item.nextSlot < item.sets || item.nextSlot > 1000 ||

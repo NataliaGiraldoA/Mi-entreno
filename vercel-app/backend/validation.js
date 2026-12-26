@@ -1,8 +1,8 @@
-import { week } from "../frontend/routine.js";
+import { legacyWeek, week } from "../frontend/routine.js";
 import { normalizedExercises } from "./flex-storage.js";
 
 const allowedSets = new Map();
-for (const { exercises } of week) {
+for (const { exercises } of [...legacyWeek, ...week]) {
   for (const item of exercises) allowedSets.set(item.id, Math.max(item.sets, allowedSets.get(item.id) || 0));
 }
 
