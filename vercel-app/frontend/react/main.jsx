@@ -49,16 +49,17 @@ function SeriesRow({ position, number, exercise, saved, previous, isNext, onSave
   const repsId = `${exercise.id}-reps-${position}`;
   const kgId = `${exercise.id}-kg-${position}`;
   const [draft, setDraft] = useState({
-    kg: saved?.kg ?? "",
+    kg: undefined,
     reps: saved?.reps ?? exercise.reps ?? 10
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const saving = useRef(false);
   const completed = Boolean(saved?.done);
+  const weightInput = draft.kg ?? (saved ? saved.kg : previous?.kg) ?? "";
 
   function values(done) {
-    const weight = draft.kg === "" ? null : Number(draft.kg);
+    const weight = weightInput === "" ? null : Number(weightInput);
     const reps = Number(draft.reps);
     if (weight !== null && (!Number.isFinite(weight) || weight < 0 || weight > 9999)) throw new Error("Introduce un peso válido.");
     if (!Number.isInteger(reps) || reps < 1 || reps > 999) throw new Error("Introduce entre 1 y 999 repeticiones.");
@@ -94,8 +95,8 @@ function SeriesRow({ position, number, exercise, saved, previous, isNext, onSave
     <div className={`series ${onRemove ? "editable-series" : ""} ${completed ? "checked" : isNext ? "next-series" : ""}`}>
       <span className="ordinal">{number}</span>
       <label className="sr" htmlFor={kgId}>Peso en kg, serie {number} de {exercise.name}</label>
-      <input id={kgId} type="number" min="0" max="9999" step="any" inputMode="decimal" placeholder={previous?.kg ?? "—"}
-        value={draft.kg} disabled={busy} onChange={e => setDraft({ ...draft, kg: e.target.value })} onBlur={blur}/>
+      <input id={kgId} type="number" min="0" max="9999" step="any" inputMode="decimal" placeholder="—"
+        value={weightInput} disabled={busy} onChange={e => setDraft({ ...draft, kg: e.target.value })} onBlur={blur}/>
       <label className="sr" htmlFor={repsId}>Repeticiones, serie {number} de {exercise.name}</label>
       <input id={repsId} type="number" min="1" max="999" step="1" inputMode="numeric"
         value={draft.reps} disabled={busy} onChange={e => setDraft({ ...draft, reps: e.target.value })} onBlur={blur}/>
