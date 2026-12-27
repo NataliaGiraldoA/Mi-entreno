@@ -124,6 +124,7 @@ function ExerciseCard({ item, sets, last, open, toggle, next, onSave, onUndo, on
     {open && <div className="exercise-body">
       {last.length > 0 && <p className="last"><strong>Última vez</strong> {last.filter(Boolean).map(describeSet).join(" · ")}</p>}
       {item.id === "deadlift" && <p className="hint">Usa 6–8 repeticiones si se deteriora la técnica.</p>}
+      {item.id === "bulgarian-split-squat" && <p className="hint">Si este ejercicio te resulta incómodo por el equilibrio o el esfuerzo, puedes sustituirlo por prensa unilateral.</p>}
       <div className={`series columns ${onRemove ? "editable-series" : ""}`} aria-hidden="true"><span>Serie</span><span>kg</span><span>Reps</span><span>Hecha</span></div>
       {slots.map((position, index) => <SeriesRow key={position} exercise={item} position={position} number={index + 1}
         saved={sets[position]} previous={last[position]} isNext={next?.id === item.id && next.position === position}
