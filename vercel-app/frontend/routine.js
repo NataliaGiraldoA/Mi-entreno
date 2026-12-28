@@ -33,19 +33,19 @@ const planned = (id, name, sets, reps, repsMax, side = "") =>
   target(exercise(id, name, sets, side), sets, reps, repsMax);
 const calf = planned("calf-raise", "Calf raise", 2, 12, 15);
 const abduction = planned("abduction", "Hip abduction", 2, 12, 20);
-const bikeAfterWeights = [20, "Bicicleta estática moderada · después de pesas"];
+const bikeAfterWeights = [20, "Bicicleta estática moderada después de pesas · opcional si tienes energía suficiente"];
 
 export const week = [
-  { ...legacyWeek[0], title: "Cuádriceps y glúteos", exercises: [
+  { ...legacyWeek[0], exercises: [
     planned("pendulum", "Pendulum squat", 3, 8, 12),
+    planned("press", "Leg press", 2, 10, 12),
     planned("extension", "Leg extension", 3, 10, 15),
-    abduction,
     planned("adduction", "Hip adduction", 2, 12, 15),
-    calf
+    target(calf, 3, 12, 15)
   ] },
   { ...legacyWeek[1], title: "Upper A", cardio: bikeAfterWeights, exercises: [
     target(chest, 3, 8, 12),
-    planned("row-elbows-out", "Iso lateral row (codos abiertos)", 3, 8, 12),
+    planned("row-elbows-out", "Iso lateral row (codos moderadamente abiertos)", 3, 8, 12),
     planned("pulldown", "Lat pulldown", 2, 10, 12),
     planned("shoulder", "Shoulder press", 2, 8, 12),
     planned("reverse", "Rear delt reverse fly", 2, 12, 15),
@@ -56,10 +56,11 @@ export const week = [
     planned("thrust", "Hip thrust", 3, 8, 12),
     planned("romanian-deadlift", "Romanian deadlift", 3, 8, 10),
     target(curl, 3, 10, 15),
+    planned("diagonal-cable-kickback", "Diagonal cable kickback", 2, 12, 15, "por pierna"),
     abduction
   ] },
-  { ...legacyWeek[3], title: "Recuperación activa",
-    cardio: [25, "Bicicleta estática suave o moderada. Puedes descansar si tienes fatiga muscular, dormiste poco o comiste poco."] },
+  { ...legacyWeek[3], title: "Recuperación",
+    cardio: [25, "Bicicleta estática suave o moderada · opcional. También puedes descansar."] },
   { ...legacyWeek[4], title: "Upper B", cardio: bikeAfterWeights, exercises: [
     target(chest, 2, 8, 12),
     planned("wide-grip-seated-row", "Wide-grip seated row", 3, 10, 12),
@@ -69,11 +70,12 @@ export const week = [
     planned("skull", "Skullcrusher", 2, 10, 12)
   ] },
   { day: legacyWeek[5].day, short: legacyWeek[5].short, title: "Pierna completa", exercises: [
-    planned("press", "Leg press", 3, 10, 12),
-    planned("bulgarian-split-squat", "Bulgarian split squat", 2, 10, 10, "por pierna"),
-    planned("kick", "Standing cable kickback", 2, 12, 15, "por pierna"),
+    planned("bulgarian-split-squat", "Bulgarian split squat", 3, 8, 12, "por pierna"),
+    planned("extension", "Leg extension", 2, 10, 15),
     target(curl, 2, 10, 15),
+    planned("thrust", "Hip thrust", 2, 10, 12),
     abduction,
+    planned("adduction", "Hip adduction", 2, 12, 15),
     calf
   ] },
   legacyWeek[6]

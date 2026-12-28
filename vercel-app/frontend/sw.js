@@ -1,5 +1,5 @@
-const cacheName = "mi-entreno-shell-v9";
-const shell = ["/", "/app.js?v=upper-a-b", "/style.css?v=rutina-optimizada",
+const cacheName = "mi-entreno-shell-v10";
+const shell = ["/", "/app.js?v=cuadriceps-gluteos", "/style.css?v=rutina-optimizada",
   "/register-pwa.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", event => {
